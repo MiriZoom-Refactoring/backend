@@ -1,5 +1,6 @@
 # Gradle로 war 빌드
-FROM gradle:8.5-jdk17 AS build
+# 빌드 결과물은 CPU 종류와 무관해 빌드 서버에서 한 번만 만듭니다.
+FROM --platform=$BUILDPLATFORM gradle:8.5-jdk17 AS build
 WORKDIR /app
 COPY . .
 RUN gradle :core:war --no-daemon --max-workers=1 -Dorg.gradle.parallel=false "-Dorg.gradle.jvmargs=-Xms128m -Xmx512m -XX:MaxMetaspaceSize=256m -Dfile.encoding=UTF-8"
